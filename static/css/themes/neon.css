@@ -1,0 +1,18 @@
+/* Тема «Неон»: темный интерфейс и срезанные углы. Задумана для турниров и трансляций. */
+:root {
+  --ink: #e6e6f0; --paper: #0d0d12; --yellow: #29e6ff; --red: #ff2e88; --blue: #29e6ff; --green: #3bf0a0;
+  --muted: #9a9ab0; --line: 1px; --shadow: 0 0 0 transparent;
+  --font-head: "Russo One", sans-serif; --font-hand: "Rubik", sans-serif;
+}
+body { background-color: var(--paper); background-image: none; color: var(--ink); }
+.topbar { background: #14141c; border-bottom-color: var(--red); box-shadow: none; }
+.logo { color: var(--blue); -webkit-text-stroke: 0; text-shadow: none; transform: none; letter-spacing: 2px; }
+.nav-main a, .topbar .btn-link { color: var(--ink) !important; }
+.nav-main a.active { background: transparent; color: var(--red) !important; border-color: var(--red); }
+.card, .wire, .table, .form-control, .form-select { background: #16161f; color: var(--ink); border-color: var(--red) !important;
+  clip-path: polygon(0 0, 96% 0, 100% 6%, 100% 100%, 4% 100%, 0 94%); }
+.page-title { background: transparent; color: var(--blue); border-color: var(--red); transform: none; }
+.game-title, .wire-name { color: var(--ink); }
+.text-muted, .wire-block, .wire-who { color: var(--muted) !important; }
+.price-tag, .price-box { color: #000; }
+.form-control::placeholder { color: var(--muted); }

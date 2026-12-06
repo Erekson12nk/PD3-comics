@@ -1,0 +1,18 @@
+/* Тема «Ретро-аркада»: пиксельный шрифт, темный фон, без скруглений. Задумана для раздела консолей. */
+:root {
+  --ink: #e8e8e8; --paper: #1b1b2f; --yellow: #ffd23f; --red: #ff6fb5; --blue: #29b6f6; --green: #3bb273;
+  --muted: #a7a7c0; --line: 4px; --shadow: 4px 4px 0 #000;
+  --font-head: "Press Start 2P", monospace; --font-hand: "Press Start 2P", monospace;
+}
+body { background-color: var(--paper); background-image: none; color: var(--ink); }
+.topbar { background: #11111f; border-bottom-color: var(--ink); box-shadow: none; }
+.logo { color: var(--yellow); -webkit-text-stroke: 0; text-shadow: 3px 3px 0 #000; transform: none; font-size: 1.2rem; }
+.nav-main a, .topbar .btn-link { color: var(--ink) !important; }
+.nav-main a.active { background: var(--red); color: #000 !important; }
+.card, .wire, .alert, .table, .form-control, .form-select { background: #24243d; color: var(--ink); border-radius: 0 !important; }
+.page-title { background: transparent; color: var(--yellow); box-shadow: none; transform: none; font-size: 1.1rem; line-height: 1.6; }
+.game-title, .wire-name { color: var(--ink); }
+.text-muted, .wire-block, .wire-who { color: var(--muted) !important; }
+.btn { border-radius: 0; }
+.price-tag, .price-box, .genre-tag { color: #000; }
+.form-control::placeholder { color: var(--muted); }

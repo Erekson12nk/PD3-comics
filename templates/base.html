@@ -1,17 +1,69 @@
-<!doctype html>
+{% load static %}<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Com!cs{% endblock %} — антикафе</title>
+  <link href="{% static 'vendor/bootstrap/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/fonts/fonts.css' %}" rel="stylesheet">
+  <link href="{% static 'css/site.css' %}" rel="stylesheet">
+  {% with "css/themes/"|add:theme|add:".css" as theme_css %}<link id="theme-css" href="{% static theme_css %}" rel="stylesheet">{% endwith %}
 </head>
 <body>
-<header>
-  <b>Com!cs</b> · <a href="/">Главная</a> · <a href="/games/">Настолки</a>
+<header class="topbar">
+  <nav class="container d-flex align-items-center gap-3 flex-wrap">
+    <a class="logo" href="{% url 'pages:map' %}">Com<span>!</span>cs</a>
+    <div class="nav-main d-flex gap-1 flex-wrap">
+      {% with n=request.resolver_match.url_name ns=request.resolver_match.namespace %}
+      <a class="{% if n == 'map' %}active{% endif %}" href="{% url 'pages:map' %}">Карта и бронь</a>
+      <a class="{% if ns == 'games' %}active{% endif %}" href="{% url 'games:catalog' %}">Настолки</a>
+      <a class="{% if n == 'consoles' %}active{% endif %}" href="{% url 'pages:consoles' %}">Консоли</a>
+      <a class="{% if n == 'events' %}active{% endif %}" href="{% url 'pages:events' %}">Ивенты</a>
+      <a class="{% if n == 'news' %}active{% endif %}" href="{% url 'pages:news' %}">Новости и статистика</a>
+      <a class="{% if n == 'panel' %}active{% endif %} staff" href="{% url 'pages:panel' %}">Панель</a>
+      {% endwith %}
+    </div>
+    <div class="ms-auto">
+      <a class="btn btn-sm btn-warning" href="{% url 'pages:account' %}">Войти</a>
+    </div>
+  </nav>
 </header>
-<main>
+
+<main class="container py-4">
   {% block content %}{% endblock %}
 </main>
+
+<footer class="footer">
+  <div class="container d-flex flex-wrap gap-3 justify-content-between">
+    <span>Антикафе «Com!cs» — настолки, консоли, комиксы и хорошая компания</span>
+    <span>Болванка сайта: работает каталог настолок, остальные разделы в разработке</span>
+  </div>
+  <div class="container theme-switch">Стиль:
+    {% for key, name in THEMES.items %}<a href="?theme={{ key }}" data-theme="{{ key }}" class="{% if key == theme %}on{% endif %}">{{ name }}</a>{% endfor %}
+  </div>
+</footer>
+<script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+{% if DEMO %}
+<script>
+  /* Демо-версия без сервера: тема переключается в браузере и запоминается в localStorage */
+  (function () {
+    const css = document.getElementById("theme-css");
+    const base = css.getAttribute("href").replace(/[^/]+\.css$/, "");
+    function apply(key) {
+      css.setAttribute("href", base + key + ".css");
+      document.querySelectorAll("[data-theme]").forEach(a => a.classList.toggle("on", a.dataset.theme === key));
+    }
+    let saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    if (saved) apply(saved);
+    document.querySelectorAll("[data-theme]").forEach(a => a.addEventListener("click", e => {
+      e.preventDefault();
+      try { localStorage.setItem("theme", a.dataset.theme); } catch (err) {}
+      apply(a.dataset.theme);
+    }));
+  })();
+</script>
+{% endif %}
 {% block scripts %}{% endblock %}
 </body>
 </html>
