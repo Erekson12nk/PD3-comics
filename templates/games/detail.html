@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ game.title }}{% endblock %}
+{% block content %}
+<a href="{% url 'games:catalog' %}">← Каталог</a>
+<div class="row g-4 mt-1">
+  <div class="col-md-5">
+    {% if game.image_url %}<div class="card p-2" style="transform:rotate(-1deg)"><img class="w-100" src="{{ game.image_url }}" alt="{{ game.title }}"></div>
+    {% else %}<div class="card"><div class="game-img placeholder-img" style="height:300px">🎲</div></div>{% endif %}
+  </div>
+  <div class="col-md-7">
+    <h1 class="page-title mb-3">{{ game.title }}</h1>
+    <div class="my-2 d-flex flex-wrap gap-2 align-items-center"><span class="genre-tag">{{ game.genre }}</span>
+      <span class="pill">👥 {{ game.players_text }} игроков</span>
+      <span class="pill">⏱ {{ game.play_time }} мин</span>
+      {% if game.age_min %}<span class="pill">{{ game.age_min }}+</span>{% endif %}
+      {% if game.year %}<span class="pill">{{ game.year }} г.</span>{% endif %}</div>
+    <p>{{ game.description|linebreaksbr }}</p>
+    <p class="mb-1">Стоимость игры: <b>{{ game.price|floatformat:0 }} ₽</b></p>
+    <div class="my-2"><span class="price-box">Аренда {{ game.rent_price }} ₽/сутки</span></div>
+    {% if game.tesera_id %}<p class="small mt-3"><a href="{{ game.tesera_url }}" target="_blank" rel="noopener">Правила, фото и обзоры на Tesera ↗</a></p>{% endif %}
+  </div>
+</div>
+
+{% if similar %}
+<h4 class="mt-5">Похожие игры</h4>
+<div class="d-flex gap-2 flex-wrap">{% for g in similar %}<a class="pill" href="{{ g.get_absolute_url }}">{{ g.title }}</a>{% endfor %}</div>
+{% endif %}
+
+<div class="wire mt-5">
+  <div class="row g-0">
+    <div class="col-md-6 wire-block">
+      <div class="wire-name">Взять домой</div>
+      <p class="mb-1">Форма аренды: доставка или самовывоз (первая аренда только самовывоз), имя, телефон, адрес,
+        даты на срок до двух недель, сумма = аренда в сутки × дни, оплата.</p>
+      <p class="wire-who mb-0">Модуль 2 · Звягинцев Н. И., до 23.12.2026</p>
+    </div>
+    <div class="col-md-6 wire-block">
+      <div class="wire-name">Отзывы и избранное</div>
+      <p class="mb-1">Оценка от 1 до 5 и текст отзыва, средняя оценка игры, кнопка «в избранное» с сердечком.
+        Нужен вход на сайт.</p>
+      <p class="wire-who mb-0">Модуль 1 · Звягинцев Н. И., Бауэр С. Д.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
