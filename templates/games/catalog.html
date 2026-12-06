@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Настольные игры{% endblock %}
+{% block content %}
+<h1 class="page-title">Каталог настольных игр</h1>
+<form id="catalog-filter" class="card p-3 mb-4 row g-2 flex-row align-items-center" method="get">
+  <div class="col-md-4"><input class="form-control" name="q" value="{{ q }}" placeholder="Поиск по названию или описанию"></div>
+  <div class="col-md-2"><select class="form-select" name="genre"><option value="">Любой жанр</option>
+    {% for g in genres %}<option {% if g == genre %}selected{% endif %}>{{ g }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><input class="form-control" type="number" min="1" max="20" name="players" value="{{ players }}" placeholder="Игроков"></div>
+  <div class="col-md-2"><select class="form-select" name="sort">
+    <option value="title" {% if sort == 'title' %}selected{% endif %}>По названию</option>
+    <option value="time" {% if sort == 'time' %}selected{% endif %}>Короткие партии</option>
+    <option value="price" {% if sort == 'price' %}selected{% endif %}>Дешевле аренда</option></select></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Найти!</button></div>
+  <div class="col-12"><label class="small"><input type="checkbox" name="exp" value="1" {% if with_expansions %}checked{% endif %}>
+    показывать дополнения</label></div>
+</form>
+
+<p class="text-muted">Найдено игр: <span id="found">{{ total }}</span></p>
+<div class="row g-4" id="game-list">
+{% for g in games %}
+  <div class="col-sm-6 col-md-4 col-lg-3"{% if DEMO %} data-text="{{ g.title|lower }} {{ g.description|lower }}" data-genre="{{ g.genre }}"
+       data-min="{{ g.players_min }}" data-max="{{ g.players_max }}" data-time="{{ g.play_time }}" data-price="{{ g.rent_price }}"
+       data-title="{{ g.title }}" data-exp="{{ g.is_expansion|yesno:'1,0' }}"{% if g.is_expansion %} hidden{% endif %}{% endif %}>
+    <div class="card h-100 lift">
+      <a href="{{ g.get_absolute_url }}">
+        {% if g.image_url %}<img class="game-img w-100" src="{{ g.image_url }}" alt="{{ g.title }}" loading="lazy">
+        {% else %}<div class="game-img placeholder-img">🎲</div>{% endif %}
+      </a>
+      <div class="card-body d-flex flex-column">
+        <a class="game-title" href="{{ g.get_absolute_url }}">{{ g.title }}</a>
+        <div class="my-2"><span class="genre-tag">{{ g.genre }}</span></div>
+        <div class="small text-muted mb-2">👥 {{ g.players_text }} · ⏱ {{ g.play_time }} мин{% if g.age_min %} · {{ g.age_min }}+{% endif %}</div>
+        <div class="mt-auto"><span class="price-tag">{{ g.rent_price }} ₽/сут</span></div>
+      </div>
+    </div>
+  </div>
+{% empty %}
+  <p>Ничего не нашлось. Попробуйте изменить фильтры.</p>
+{% endfor %}
+</div>
+
+{% if page.has_other_pages %}
+<nav class="mt-4"><ul class="pagination flex-wrap justify-content-center">
+  {% if page.has_previous %}<li class="page-item"><a class="page-link" href="?{{ query }}&page={{ page.previous_page_number }}">←</a></li>{% endif %}
+  {% for n in page.paginator.page_range %}
+    {% if n == page.number %}<li class="page-item active"><span class="page-link">{{ n }}</span></li>
+    {% elif n == 1 or n == page.paginator.num_pages %}<li class="page-item"><a class="page-link" href="?{{ query }}&page={{ n }}">{{ n }}</a></li>
+    {% elif n|add:"-2" <= page.number and n|add:"2" >= page.number %}<li class="page-item"><a class="page-link" href="?{{ query }}&page={{ n }}">{{ n }}</a></li>
+    {% elif n == 2 or n == page.paginator.num_pages|add:"-1" %}<li class="page-item disabled"><span class="page-link">…</span></li>{% endif %}
+  {% endfor %}
+  {% if page.has_next %}<li class="page-item"><a class="page-link" href="?{{ query }}&page={{ page.next_page_number }}">→</a></li>{% endif %}
+</ul></nav>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}{% if DEMO %}
+<script>
+  /* Демо-версия без сервера: поиск, фильтры и сортировка каталога выполняются в браузере */
+  (function () {
+    const form = document.getElementById("catalog-filter");
+    const list = document.getElementById("game-list");
+    const cards = [...list.children];
+    const order = {title: (a, b) => a.dataset.title.localeCompare(b.dataset.title, "ru"),
+                   time: (a, b) => a.dataset.time - b.dataset.time,
+                   price: (a, b) => a.dataset.price - b.dataset.price};
+    function update(e) {
+      if (e) e.preventDefault();
+      const q = form.q.value.trim().toLowerCase(), genre = form.genre.value;
+      const players = parseInt(form.players.value, 10), exp = form.exp.checked || genre === "дополнение";
+      let found = 0;
+      cards.sort(order[form.sort.value]).forEach(c => {
+        const d = c.dataset;
+        const ok = (exp || d.exp === "0") && (!q || d.text.includes(q)) && (!genre || d.genre === genre)
+          && (!players || (+d.min <= players && players <= +d.max));
+        c.hidden = !ok;
+        if (ok) found++;
+        list.appendChild(c);
+      });
+      document.getElementById("found").textContent = found;
+    }
+    form.addEventListener("submit", update);
+    form.addEventListener("change", update);
+  })();
+</script>
+{% endif %}{% endblock %}

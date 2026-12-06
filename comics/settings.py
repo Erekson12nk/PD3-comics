@@ -1,7 +1,8 @@
 """
 Настройки сайта антикафе «Com!cs» (болванка).
 
-Модули сайта подключаются в INSTALLED_APPS и comics/urls.py.
+Сейчас работает каталог настольных игр (приложение games), остальные разделы —
+заглушки из приложения pages. Новые модули подключаются в INSTALLED_APPS и comics/urls.py.
 """
 import os
 from pathlib import Path
@@ -19,6 +20,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "games",
 ]
 
 MIDDLEWARE = [
@@ -71,3 +73,7 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Правила заведения, которые удобно менять в одном месте
+RENT_PERCENT_PER_DAY = 10      # аренда настолки за сутки, процентов от цены игры
+TESERA_LIST_ID = 3630          # список игр заведения на tesera.ru (команда import_tesera)
