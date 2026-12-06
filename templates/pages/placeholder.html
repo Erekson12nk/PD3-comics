@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }}{% endblock %}
+{% block content %}
+<div class="wire">
+  <div class="wire-head">
+    <h1 class="wire-title">{{ page.title }}</h1>
+    <div class="wire-tag">Заглушка · {{ page.module }}</div>
+    <div class="wire-who">Кто и когда делает: {{ page.who }}</div>
+  </div>
+  <div class="row g-0">
+    {% for name, text, width in page.blocks %}
+      <div class="col-md-{{ width }} wire-block">
+        <div class="wire-name">{{ name }}</div>
+        <p class="mb-0">{{ text }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
