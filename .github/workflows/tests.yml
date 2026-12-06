@@ -1,0 +1,21 @@
+# Автоматическая проверка: при каждой выгрузке и каждом Pull Request запускаются тесты сайта.
+# Если тесты упали, Pull Request не принимается (Градобоев Д. А.).
+name: Тесты
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python manage.py check
+      - run: python manage.py makemigrations --check --dry-run
+      - run: python manage.py test tests -v 2

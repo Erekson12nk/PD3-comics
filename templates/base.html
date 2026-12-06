@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Com!cs{% endblock %} — антикафе</title>
+</head>
+<body>
+<header>
+  <b>Com!cs</b> · <a href="/">Главная</a> · <a href="/games/">Настолки</a>
+</header>
+<main>
+  {% block content %}{% endblock %}
+</main>
+{% block scripts %}{% endblock %}
+</body>
+</html>
