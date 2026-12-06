@@ -1,0 +1,12 @@
+/* Тема «Таверна»: пергамент и фэнтези-шрифт. Задумана для НРИ, D&D и ночевок. */
+:root {
+  --ink: #3b2a1a; --paper: #f1e3c4; --yellow: #e0b14f; --red: #7a1f1f; --blue: #3d5a80; --green: #4f7942;
+  --muted: #6b5639; --line: 2px; --shadow: 3px 3px 0 rgba(59, 42, 26, .35);
+  --font-head: "Ruslan Display", serif; --font-hand: "Ruslan Display", serif;
+}
+body { background-image: none; }
+.topbar { background: #e6d2a8; }
+.logo { color: var(--red); -webkit-text-stroke: 0; text-shadow: none; transform: none; }
+.card, .wire { background: #f8efd9; outline: 1px solid var(--ink); outline-offset: 3px; }
+.page-title { background: transparent; box-shadow: none; text-transform: none; border-width: 0 0 2px; }
+.price-tag { clip-path: none; border: 2px solid var(--ink); border-radius: 50%; }
